@@ -1,9 +1,7 @@
 ---
 title: Zotero Better Notes 模板生成器：让模板定制零代码上手
-slug: >-
-  zotero-better-notes-template-generator-get-started-with-template-customization-with-zero-code-zerdfy
-url: >-
-  /post/zotero-better-notes-template-generator-get-started-with-template-customization-with-zero-code-zerdfy.html
+slug: zotero-better-notes-template-generator-get-started-with-template-customization-with-zero-code-zerdfy
+url: /post/zotero-better-notes-template-generator-get-started-with-template-customization-with-zero-code-zerdfy.html
 date: '2025-11-08 00:29:43+08:00'
 lastmod: '2025-11-08 01:23:18+08:00'
 tags:

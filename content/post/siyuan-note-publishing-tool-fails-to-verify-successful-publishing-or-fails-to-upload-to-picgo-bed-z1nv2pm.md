@@ -1,9 +1,7 @@
 ---
 title: 思源笔记发布工具验证成功发布失败或Picgo图床上传失败
-slug: >-
-  siyuan-note-publishing-tool-fails-to-verify-successful-publishing-or-fails-to-upload-to-picgo-bed-z1nv2pm
-url: >-
-  /post/siyuan-note-publishing-tool-fails-to-verify-successful-publishing-or-fails-to-upload-to-picgo-bed-z1nv2pm.html
+slug: siyuan-note-publishing-tool-fails-to-verify-successful-publishing-or-fails-to-upload-to-picgo-bed-z1nv2pm
+url: /post/siyuan-note-publishing-tool-fails-to-verify-successful-publishing-or-fails-to-upload-to-picgo-bed-z1nv2pm.html
 date: '2025-11-06 01:26:26+08:00'
 lastmod: '2025-11-06 01:59:44+08:00'
 tags:

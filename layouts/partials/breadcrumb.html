@@ -1,0 +1,13 @@
+{{- if gt (len .Ancestors) 0 -}}
+<nav class="breadcrumb" aria-label="面包屑导航">
+    <ol>
+        {{- range .Ancestors.Reverse -}}
+            <li>
+                <a href="{{ .RelPermalink }}">{{ if .IsHome }}首页{{ else }}{{ .LinkTitle }}{{ end }}</a>
+                <span aria-hidden="true">/</span>
+            </li>
+        {{- end -}}
+        <li aria-current="page">{{ .LinkTitle }}</li>
+    </ol>
+</nav>
+{{- end -}}

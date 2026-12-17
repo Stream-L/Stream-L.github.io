@@ -1,3 +1,124 @@
 /*
     You can add your own custom styles here.
 */
+
+.breadcrumb {
+    margin: 0 0 2rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    background: color-mix(in srgb, var(--card-background) 78%, transparent);
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--card-text-color-tertiary);
+    font-size: 0.9rem;
+}
+
+.breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.breadcrumb a {
+    color: var(--accent-color);
+}
+
+.breadcrumb li[aria-current="page"] {
+    color: var(--card-text-color-main);
+    font-weight: 600;
+}
+
+.tool-link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.links-page-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    margin: 1.25rem 0;
+    color: var(--card-text-color-tertiary);
+    font-size: 0.85rem;
+}
+
+.links-page-summary strong {
+    color: var(--card-text-color-main);
+}
+
+.tool-link-card {
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    background: var(--card-background);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tool-link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-l2);
+}
+
+.tool-link-card__link {
+    display: flex;
+    gap: 1rem;
+    min-height: 8rem;
+    padding: 1rem;
+    color: inherit;
+}
+
+.tool-link-card__image {
+    flex: 0 0 3rem;
+    width: 3rem;
+    height: 3rem;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    background: var(--body-background);
+}
+
+.tool-link-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tool-link-card__body {
+    min-width: 0;
+}
+
+.tool-link-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.tool-link-card__description {
+    margin: 0.45rem 0 0;
+    color: var(--card-text-color-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.tool-link-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+    color: var(--card-text-color-tertiary);
+    font-size: 0.78rem;
+}
+
+.tool-link-card__badge {
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: var(--body-background);
+}

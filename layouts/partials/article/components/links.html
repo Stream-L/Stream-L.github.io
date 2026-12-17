@@ -1,29 +1,29 @@
-<div class="article-list--compact links">
-    {{ range $i, $link := .Params.links }}
-        <article>
-            <a href="{{ $link.website }}" target="_blank" rel="noopener">
-                <div class="article-details">
-                    <h2 class="article-title">
-                        {{- $link.title -}}
-                    </h2>
-                    <footer class="article-time">
-                        {{ with $link.description }}
-                            {{ . }}
-                        {{ else }}
-                            {{ $link.website }}
-                        {{ end }}
-                    </footer>
-                </div>
-        
-                {{ with $link.image }}
+<div class="tool-link-grid">
+    {{ range .Params.links }}
+        {{- $link := . -}}
+        <article class="tool-link-card">
+            <a class="tool-link-card__link" href="{{ .website }}" target="_blank" rel="noopener">
+                {{ with .image }}
                     {{ $permalink := . }}
                     {{ with ($.Resources.GetMatch (printf "%s" (. | safeURL))) }}
                         {{ $permalink = .RelPermalink }}
                     {{ end }}
-                    <div class="article-image">
-                        <img src="{{ $permalink }}" loading="lazy"{{ with $link.alt }} alt="{{ . }}"{{ end }}>
+                    <div class="tool-link-card__image">
+                        <img src="{{ $permalink }}" loading="lazy" alt="{{ $link.title }}">
                     </div>
                 {{ end }}
+                <div class="tool-link-card__body">
+                    <h2 class="tool-link-card__title">{{ .title }}</h2>
+                    <p class="tool-link-card__description">
+                        {{ .description | default .website }}
+                    </p>
+                    <div class="tool-link-card__meta">
+                        <span class="tool-link-card__badge">打开链接 ↗</span>
+                        {{ if .usage }}
+                            <span class="tool-link-card__badge">工具页显示累计次数</span>
+                        {{ end }}
+                    </div>
+                </div>
             </a>
         </article>
     {{ end }}

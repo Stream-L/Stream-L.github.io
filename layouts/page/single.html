@@ -10,6 +10,10 @@
 
     <div class="article-body">
       {{- if .Params.links -}}
+        <div class="links-page-summary" aria-live="polite">
+          <span>工具页会显示各自的历史访问次数</span>
+          <span>本站累计访问 <strong id="vercount_value_site_pv">加载中</strong> 次</span>
+        </div>
         {{- partial "article/components/links" . -}}
       {{- end -}}
       

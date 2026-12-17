@@ -9,7 +9,7 @@ on:
     - cron: "0 18 * * *"
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -38,6 +38,11 @@ jobs:
         with:
           hugo-version: "0.157.0"
           extended: true
+
+      - name: Keep theme Sass compatible with Hugo
+        run: |
+          sed -i '/@use "sass:map";/d; s/map\.has-key/map-has-key/g; s/map\.get/map-get/g' \
+            themes/hugo-theme-stack/assets/scss/breakpoints.scss
 
       - name: Build with Hugo
         env:

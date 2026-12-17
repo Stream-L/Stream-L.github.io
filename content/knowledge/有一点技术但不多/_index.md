@@ -1,6 +1,6 @@
 ﻿---
-title: 有一点技术但是不多
-description: 
+title: 技术记录
+description: 脚本、配置、接口和排错经验
 date: 2025-11-05T05:01:07+08:00
 image: 
 math: false
@@ -10,4 +10,4 @@ comments: true
 toc: true
 draft: false
 ---
-分享一些可能可以用得上的脚本、代码片段、配置经验等等
+把能复用的脚本、配置、接口和排错过程集中放在这里。临时经历先写入日志，整理成熟后再归档到具体专题。
