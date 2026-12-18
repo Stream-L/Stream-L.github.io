@@ -20,7 +20,9 @@
                     <div class="tool-link-card__meta">
                         <span class="tool-link-card__badge">打开链接 ↗</span>
                         {{ if .usage }}
-                            <span class="tool-link-card__badge">工具页显示累计次数</span>
+                            <span class="tool-link-card__badge tool-link-card__usage" data-usage-url="{{ .website | absURL }}">
+                                累计使用 <strong data-usage-value>读取中</strong> 次
+                            </span>
                         {{ end }}
                     </div>
                 </div>
@@ -28,3 +30,22 @@
         </article>
     {{ end }}
 </div>
+
+{{ if .Params.links }}
+<script>
+  document.querySelectorAll('[data-usage-url]').forEach(async (badge) => {
+    const value = badge.querySelector('[data-usage-value]');
+
+    try {
+      const response = await fetch('https://events.vercount.one/api/v2/log?url=' + encodeURIComponent(badge.dataset.usageUrl));
+      const payload = await response.json();
+      const pageViews = payload?.data?.page_pv;
+
+      if (!Number.isFinite(Number(pageViews))) throw new Error('count unavailable');
+      value.textContent = Number(pageViews).toLocaleString();
+    } catch {
+      value.textContent = '暂不可用';
+    }
+  });
+</script>
+{{ end }}
