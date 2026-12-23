@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.157.0
+      DART_SASS_VERSION: 1.108.2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,13 +37,15 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.157.0"
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
-      - name: Keep theme Sass compatible with Hugo
+      - name: Install Dart Sass
         run: |
-          sed -i '/@use "sass:map";/d; s/map\.has-key/map-has-key/g; s/map\.get/map-get/g' \
-            themes/hugo-theme-stack/assets/scss/breakpoints.scss
+          curl --fail --silent --show-error --location \
+            "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
       - name: Build with Hugo
         env:

@@ -27,9 +27,9 @@
     {{ $showDate := not .Date.IsZero }}
     {{ $showFooter := or $showDate $showReadingTime }}
     {{ if $showFooter }}
-    <footer class="article-time">
+    <footer class="article-meta">
         {{ if $showDate }}
-            <div>
+            <div class="inline-meta">
                 {{ partial "helper/icon" "date" }}
                 <time class="article-time--published" datetime='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'>
                     {{- .Date | time.Format (or .Site.Params.dateFormat.published "Jan 02, 2006") -}}
@@ -38,7 +38,7 @@
         {{ end }}
 
         {{ if $showReadingTime }}
-            <div>
+            <div class="inline-meta">
                 {{ partial "helper/icon" "clock" }}
                 <time class="article-time--reading">
                     {{ T "article.readingTime" .ReadingTime }}
@@ -47,7 +47,7 @@
         {{ end }}
 
         <!-- 浏览量统计 -->
-        <div id="viewCount">
+        <div class="inline-meta" id="viewCount">
             {{ partial "helper/icon" "eye" }}
             <time class="article-time--reading">
                 <span id="vercount_value_page_pv">loading... </span>次
