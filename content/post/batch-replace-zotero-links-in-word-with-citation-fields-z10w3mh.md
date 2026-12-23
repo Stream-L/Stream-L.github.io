@@ -10,11 +10,11 @@ isCJKLanguage: true
 
 
 
-![image](/images/cover_032-20261223180603-gqq3eo0.webp)
-
 # 将Word中的Zotero链接批量替换为引注域
 
 ## 说明
+
+### 基本用途
 
 环境要求：Word+Zotero+加载项
 
@@ -30,7 +30,11 @@ isCJKLanguage: true
 
 ![image](/images/image-20261223174749-bd4c9bk.png "链接添加引注后效果")
 
-注意需要zotero启动着，还需要设置样式首选项。
+‍
+
+### 其他注意项
+
+使用时注意需要zotero启动着，还需要设置样式首选项。
 
 如果配合文献矩阵[Zotero文献矩阵脚本生成器](https://stream-l.github.io/matrix-script-generator.html) 的项目链接，也就是zotero链接，交给AI，那AI就可以写出形如示范文字的带zotero链接的文本，然后使用宏批量替换就可以了。这样就可以避免AI长篇记忆全部元数据造成幻觉和bug
 
@@ -38,11 +42,23 @@ isCJKLanguage: true
 
 ![image](/images/image-20261223174916-ylwztdd.png)
 
-宏脚本暴露在dotm文件中，文件保存在启动目录之后就每次都能用。
+‍
 
-`%AppData%\Microsoft\Word\STARTUP`
+### 如何在word中添加宏代码
 
-## 替换链接的宏代码
+宏代码复制到代码区域之后选择​`调试→编译`默认保存在Normal.dotm文件中。
+
+![image](/images/image-20261223182248-29vushk.png)
+
+如果没出现代码框就在Normal的模块右键选择插入模块，再继续即可。
+
+![image](/images/image-20261223182419-x5t3toa.png)
+
+编译后退出宏编辑器，再按​`Alt+F8`或从选项卡中找到“宏”选择指定的名称就可以了。
+
+替换链接的宏代码的名称为​`ZoteroLinksReplace`​ ；添加引注的宏代码名称为​`ZoteroLinksAppend`
+
+## 替换链接的宏代码​`ZoteroLinksReplace` 
 
 ```vbscript
 Option Explicit
@@ -864,7 +880,7 @@ End Function
 
 ‍
 
-## 添加链接的宏代码
+## 添加链接的宏代码​`ZoteroLinksAppend`
 
 ```vbscript
 Option Explicit
